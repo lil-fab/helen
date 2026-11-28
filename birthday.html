@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Helen 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Sacramento&family=Lato:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:  #faf6ee;
+  --warm:   #fdfaf4;
+  --gold:   #c9a24b;
+  --gold2:  #ecd08a;
+  --rose:   #6f4aa0;
+  --rose2:  #c9b3e3;
+  --deep:   #1d1236;
+  --brown:  #4b2f7a;
+  --paper:  #f3ecf9;
+  --ps:     rgba(29,18,54,0.14);
+  --clip:   #a58bc9;
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; -webkit-tap-highlight-color:transparent; }
+body { background:var(--cream); font-family:'Lato',sans-serif; color:var(--deep); overflow-x:hidden; text-align:center; }
+
+#petals { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.petal { position:absolute; top:-50px; animation:fall linear infinite; will-change:transform; user-select:none; }
+@keyframes fall {
+  0%   { transform:translateY(0) rotate(0deg) translateX(0); opacity:.8; }
+  50%  { transform:translateY(55vh) rotate(360deg) translateX(18px); opacity:.5; }
+  100% { transform:translateY(115vh) rotate(720deg) translateX(-10px); opacity:0; }
+}
+
+/* HERO */
+.hero { position:relative; z-index:1; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:3rem 1.5rem 5rem;
+  background:radial-gradient(ellipse at 25% 40%, rgba(111,74,160,.16) 0%, transparent 55%), radial-gradient(ellipse at 75% 70%, rgba(201,162,75,.10) 0%, transparent 55%), var(--cream); }
+.hero::after { content:''; position:absolute; inset:0; pointer-events:none; background-size:50px 50px;
+  background-image:url("data:image/svg+xml,%3Csvg width='50' height='50' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='25' cy='25' r='1' fill='%23c9a24b' opacity='0.14'/%3E%3C/svg%3E"); }
+.hero-tag { font-weight:300; font-style:italic; font-size:.82rem; letter-spacing:3px; text-transform:uppercase; color:var(--rose); opacity:0; animation:riseIn .9s cubic-bezier(.22,.61,.36,1) .2s forwards; margin-bottom:.8rem; }
+.hero-hb { font-family:'Sacramento',cursive; font-size:clamp(3.8rem,20vw,7rem); line-height:.9; color:var(--deep); opacity:0; animation:riseIn 1s cubic-bezier(.22,.61,.36,1) .45s forwards; }
+.hero-hb span { display:block; background:linear-gradient(130deg,var(--gold) 0%,var(--rose) 55%,var(--gold2) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; background-size:200%; animation:shimmer 4s linear 1.5s infinite; }
+@keyframes shimmer { 0% { background-position:0% 50%; } 100% { background-position:200% 50%; } }
+.hero-name { font-family:'Playfair Display',serif; font-style:italic; font-size:clamp(2rem,12vw,4.2rem); color:var(--brown); opacity:0; animation:riseIn 1s cubic-bezier(.22,.61,.36,1) .75s forwards; margin-top:.4rem; }
+.hero-hearts { font-size:1.6rem; letter-spacing:10px; margin:1.4rem 0; opacity:0; animation:riseIn .8s ease 1.1s forwards; }
+.hero-sub { font-weight:300; font-size:clamp(.85rem,3.8vw,1rem); line-height:1.85; color:var(--brown); max-width:340px; opacity:0; animation:riseIn .8s ease 1.35s forwards; }
+.scroll-nudge { position:absolute; bottom:1.8rem; left:50%; transform:translateX(-50%); font-family:'Sacramento',cursive; font-size:1.1rem; color:var(--gold); white-space:nowrap; opacity:0; animation:riseIn .6s ease 2.2s forwards, bob 2.2s ease 2.8s infinite; }
+@keyframes bob { 0%,100% { transform:translateX(-50%) translateY(0); } 50% { transform:translateX(-50%) translateY(7px); } }
+@keyframes riseIn { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+
+section { position:relative; z-index:1; padding:4.5rem 1.25rem; }
+.sec-title { font-family:'Sacramento',cursive; font-size:clamp(2.2rem,10vw,3.8rem); color:var(--brown); margin-bottom:2.5rem; }
+
+/* EXTRA */
+.hero-photo { width:min(190px,52vw); aspect-ratio:1; border-radius:50%; object-fit:cover; object-position:50% 25%; border:3px solid var(--gold); box-shadow:0 0 0 8px rgba(201,162,75,.18), 0 12px 40px rgba(75,47,122,.35); margin-bottom:1.4rem; opacity:0; animation:riseIn 1s ease .1s forwards; position:relative; z-index:1; }
+.hero-mid { font-size:.78rem; letter-spacing:4px; text-transform:uppercase; color:var(--brown); margin-top:.6rem; opacity:0; animation:riseIn .8s ease .95s forwards; }
+.rv { opacity:0; translate:0 24px; transition:opacity .9s ease, translate .9s ease; }
+.rv.visible { opacity:1; translate:0 0; }
+.smile-section { background:radial-gradient(ellipse at 50% 30%, rgba(201,162,75,.24), transparent 60%), var(--deep); color:var(--cream); padding:5rem 1.5rem; }
+.smile-photo { display:block; width:min(230px,62vw); aspect-ratio:1; object-fit:cover; object-position:50% 30%; border-radius:50%; border:3px solid var(--gold); box-shadow:0 0 0 10px rgba(201,162,75,.15), 0 0 60px rgba(201,162,75,.35); margin:0 auto 2rem; }
+.smile-q { font-family:'Sacramento',cursive; font-size:clamp(2.4rem,11vw,3.8rem); color:var(--gold2); line-height:1.1; margin-bottom:1rem; }
+.smile-sub { font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; line-height:1.9; max-width:380px; margin:0 auto; color:#e6dcf3; }
+
+/* COURTS */
+.court-section { background:var(--warm); padding:4.5rem 1.5rem 1.5rem; position:relative; z-index:1; }
+.court { max-width:420px; margin:0 auto 3rem; }
+.court::after { content:''; display:block; width:1px; height:48px; background:linear-gradient(var(--gold),transparent); margin:2.2rem auto 0; }
+.court-tag { font-size:.72rem; letter-spacing:4px; text-transform:uppercase; color:var(--rose); margin-bottom:.6rem; }
+.court-title { font-family:'Sacramento',cursive; font-size:clamp(2.2rem,10vw,3.4rem); color:var(--brown); margin-bottom:1rem; }
+.court-text { font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; line-height:1.9; color:var(--deep); }
+.notes-section .court-tag, .letter-section .court-tag { margin-bottom:.2rem; }
+
+.court-fig { width:min(250px,72vw); margin:1.8rem auto 0; background:#fff; padding:8px 8px 10px; box-shadow:2px 4px 16px rgba(29,18,54,.18); transform:rotate(-2deg); }
+.court-fig img { width:100%; aspect-ratio:3/4; object-fit:cover; object-position:50% 40%; display:block; }
+.court-fig figcaption { font-family:'Sacramento',cursive; font-size:1.05rem; color:var(--brown); margin-top:6px; }
+
+/* NOTES */
+.notes-section { background:var(--warm); }
+.notes-stack { display:flex; flex-direction:column; align-items:center; gap:3.2rem; max-width:420px; margin:0 auto; padding:0 .25rem; }
+.note-card { position:relative; width:100%; background:var(--paper); padding:2.2rem 1.6rem 1.8rem; border-radius:3px; box-shadow:3px 5px 18px var(--ps), 0 1px 2px rgba(0,0,0,.07); transform:rotate(var(--r,-1.5deg)); opacity:0; translate:0 32px; transition:opacity .6s ease, translate .6s ease, transform .3s ease, box-shadow .3s ease; }
+.note-card.visible { opacity:1; translate:0 0; }
+.note-card:active { transform:rotate(0deg) scale(1.02); box-shadow:6px 10px 28px rgba(29,18,54,.2); }
+.note-card::before { content:''; position:absolute; top:-1.4rem; left:50%; transform:translateX(-50%); width:24px; height:44px; border:3px solid var(--clip); border-radius:40px 40px 0 0; border-bottom:none; }
+.note-card::after { content:''; position:absolute; top:-.2rem; left:50%; transform:translateX(-50%); width:7px; height:7px; background:var(--clip); border-radius:50%; }
+.note-emoji { font-size:1.8rem; margin-bottom:.7rem; display:block; }
+.note-title { font-family:'Playfair Display',serif; font-weight:700; font-size:1.05rem; color:var(--brown); margin-bottom:.6rem; }
+.note-text { font-family:'Playfair Display',serif; font-style:italic; font-size:.97rem; line-height:1.75; color:var(--deep); }
+
+/* PHOTOS */
+.photos-section { background:radial-gradient(ellipse at 20% 80%, rgba(201,162,75,.08) 0%, transparent 55%), var(--warm); padding-bottom:5rem; }
+.photo-feed { display:flex; flex-direction:column; align-items:center; gap:2rem; max-width:380px; margin:0 auto; }
+.photo-row { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem; width:100%; }
+.polaroid { background:white; padding:8px 8px 36px; box-shadow:2px 4px 14px rgba(29,18,54,.16); transform:rotate(var(--r,0deg)); opacity:0; translate:0 28px; transition:opacity .55s ease, translate .55s ease, transform .3s ease, box-shadow .3s ease; cursor:pointer; }
+.polaroid.visible { opacity:1; translate:0 0; }
+.polaroid:active { transform:rotate(0deg) scale(1.05); box-shadow:5px 10px 28px rgba(29,18,54,.25); z-index:10; }
+.polaroid.wide { max-width:220px; }
+.polaroid img, .polaroid video { object-position:50% 20%; width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:linear-gradient(135deg,#e9def5,#f4eefa); }
+.pol-cap { text-align:center; font-family:'Sacramento',cursive; font-size:.95rem; color:var(--brown); margin-top:6px; line-height:1.2; }
+
+/* LETTER */
+.letter-section { background:radial-gradient(ellipse at 70% 30%, rgba(111,74,160,.10) 0%, transparent 55%), var(--cream); }
+.letter-card { max-width:420px; margin:0 auto; background:white; padding:3rem 1.6rem 2.8rem; box-shadow:4px 6px 32px rgba(29,18,54,.11); border-radius:2px; position:relative; opacity:0; translate:0 32px; transition:opacity .7s ease, translate .7s ease; }
+.letter-card.visible { opacity:1; translate:0 0; }
+.letter-card::before { content:''; position:absolute; top:0; left:0; right:0; height:5px; background:linear-gradient(90deg,var(--rose),var(--gold),var(--rose2)); }
+.l-date { font-size:.78rem; font-weight:300; letter-spacing:2.5px; text-transform:uppercase; color:#8aa; margin-bottom:1.6rem; }
+.l-salut { font-family:'Sacramento',cursive; font-size:2.2rem; color:var(--rose); margin-bottom:1.3rem; }
+.l-body { font-family:'Playfair Display',serif; font-size:.95rem; line-height:1.95; color:var(--deep); text-align:left; }
+.l-body p { margin-bottom:1.2rem; }
+.l-intro { font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; line-height:1.7; color:var(--brown); margin-bottom:1.4rem; }
+.l-quote { font-family:'Playfair Display',serif; font-style:italic; font-size:.92rem; line-height:1.8; color:var(--brown); text-align:left; border-left:3px solid var(--gold); padding:.2rem 0 .2rem 1rem; margin:0 0 1.5rem; }
+.l-body .l-quote { margin-bottom:1.4rem; }
+.l-sign { font-family:'Sacramento',cursive; font-size:1.9rem; color:var(--brown); text-align:right; margin-top:1.5rem; }
+.l-heart { display:block; text-align:center; font-size:1.4rem; margin-top:1.2rem; animation:beat 1.6s ease infinite; }
+@keyframes beat { 0%,100% { transform:scale(1); } 50% { transform:scale(1.3); } }
+
+/* WISHES */
+.wishes-section { background:var(--deep); padding:4.5rem 1.25rem 5rem; overflow:hidden; }
+.wishes-section::before { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 20% 80%, rgba(201,162,75,.14) 0%, transparent 50%), radial-gradient(ellipse at 80% 20%, rgba(111,74,160,.18) 0%, transparent 50%); }
+.wishes-section .sec-title { color:var(--gold2); position:relative; }
+.wish-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:.7rem; max-width:420px; margin:0 auto; position:relative; z-index:1; }
+.wish-pill { background:rgba(255,255,255,.06); border:1px solid rgba(201,162,75,.3); color:var(--cream); padding:.6rem 1.1rem; border-radius:50px; font-family:'Playfair Display',serif; font-style:italic; font-size:.88rem; opacity:0; translate:0 20px; transition:opacity .5s ease, translate .5s ease, background .25s ease, color .25s ease; }
+.wish-pill.visible { opacity:1; translate:0 0; }
+.wish-pill:active { background:rgba(201,162,75,.22); color:var(--gold2); }
+
+/* FINALE */
+.finale { background:var(--cream); padding:6rem 1.5rem 5rem; }
+.fin-big { font-family:'Sacramento',cursive; font-size:clamp(3rem,17vw,6rem); line-height:1.05; background:linear-gradient(130deg,var(--rose) 0%,var(--gold) 55%,var(--brown) 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; opacity:0; translate:0 28px; transition:opacity .8s ease, translate .8s ease; }
+.fin-big.visible { opacity:1; translate:0 0; }
+.fin-sub { font-size:.78rem; font-weight:300; letter-spacing:3px; text-transform:uppercase; color:var(--brown); margin:1rem 0 2rem; opacity:0; transition:opacity .8s ease .2s; }
+.fin-sub.visible { opacity:1; }
+.fin-hearts { font-size:2.4rem; display:block; margin-bottom:2.5rem; animation:beat 1.6s ease infinite; }
+.fin-badge { display:inline-block; border:1.5px solid var(--gold); padding:.7rem 2rem; font-family:'Playfair Display',serif; font-style:italic; color:var(--brown); font-size:.9rem; opacity:0; transition:opacity .8s ease .4s; }
+.fin-badge.visible { opacity:1; }
+
+/* FOOTER */
+.site-foot { position:relative; z-index:1; background:var(--cream); padding:2rem 1.5rem 2.5rem; border-top:1px solid rgba(201,162,75,.35); font-size:.8rem; font-weight:300; line-height:1.9; color:var(--brown); }
+.site-foot p + p { margin-top:.4rem; }
+.site-foot a { color:var(--deep); font-weight:400; text-decoration:underline; text-decoration-color:var(--gold); text-underline-offset:3px; }
+.site-foot a:hover, .site-foot a:focus-visible { color:var(--rose); }
+
+/* LIGHTBOX */
+#lb { position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,.92); display:flex; align-items:center; justify-content:center; padding:1rem; opacity:0; pointer-events:none; transition:opacity .3s ease; }
+#lb.open { opacity:1; pointer-events:all; }
+#lb-inner img, #lb-inner video { max-width:100%; max-height:85svh; object-fit:contain; border:5px solid white; }
+#lb-x { position:absolute; top:1rem; right:1.2rem; color:white; font-size:2.4rem; cursor:pointer; line-height:1; font-family:sans-serif; font-weight:300; }
+
+@media (min-width:640px) {
+  .notes-stack { flex-direction:row; flex-wrap:wrap; justify-content:center; gap:3rem 2rem; max-width:900px; }
+  .note-card { width:calc(50% - 1rem); max-width:340px; }
+  .photo-feed { max-width:680px; }
+  .photo-row { grid-template-columns:repeat(3,1fr); }
+  .polaroid.wide { max-width:200px; }
+  .letter-card { padding:3.5rem 3rem 3rem; }
+  .wish-grid { max-width:700px; }
+}
+@media (prefers-reduced-motion:reduce) { .petal, .l-heart, .fin-hearts, .scroll-nudge { animation:none; } }
+</style>
+</head>
+<body>
+<div id="petals"></div>
+
+<section class="hero">
+  <img class="hero-photo" id="hero-photo" alt="Helen" hidden>
+  <p class="hero-tag">✦ 28 · November ✦</p>
+  <h1 class="hero-hb">Happy<br><span>Birthday</span></h1>
+  <p class="hero-name"><span class="full"></span></p>
+  <p class="hero-mid">Come in slowly</p>
+  <div class="hero-hearts">🕊️ ✨ 🕊️</div>
+  <p class="hero-sub">Today belongs to you. Walk through a few rooms with me; each one is a little truer than the last.</p>
+  <p class="scroll-nudge">↓ step inside</p>
+</section>
+
+<section class="court-section">
+  <div class="court rv">
+    <p class="court-tag">The Outer Court</p>
+    <h2 class="court-title">Where it began</h2>
+    <p class="court-text">A task, a deadline, a flier to push. You were someone I had to work with, and I had no idea I was standing at the edge of something.</p>
+    <figure class="court-fig"><img id="court-photo" alt="Helen at the fellowship banner"><figcaption>Where it all started 🙏</figcaption></figure>
+  </div>
+  <div class="court rv">
+    <p class="court-tag">The Inner Court</p>
+    <h2 class="court-title">Where it grew</h2>
+    <p class="court-text">The consistency I praised became daily conversation, and the conversation became the place I reach for first. Late replies and long ones, jokes and arguments, “have you eaten” and “we need to talk.” Somewhere in there, work turned into friendship, and friendship turned into something I don’t have a clean word for.</p>
+  </div>
+</section>
+
+<section class="notes-section">
+  <p class="court-tag rv">The Holy Place</p>
+  <h2 class="sec-title">What I see in you</h2>
+  <div class="notes-stack" id="notes"></div>
+</section>
+
+<section class="photos-section" id="adult-sec">
+  <h2 class="sec-title">Helen, in frames 📸</h2>
+  <div class="photo-feed" id="photos"></div>
+</section>
+
+<section class="photos-section kids-section" id="kids-sec">
+  <h2 class="sec-title">Long before I knew you 🌸</h2>
+  <p class="court-text rv" style="max-width:340px;margin:-1rem auto 2rem">Some things never change. Same eyes, same little stubborn face, same light. I already know she was running things back then too 😂</p>
+  <div class="photo-feed" id="kids"></div>
+</section>
+
+<section class="letter-section">
+  <p class="court-tag rv">The Most Holy Place</p>
+  <h2 class="sec-title">A letter for you</h2>
+  <div class="letter-card">
+    <p class="l-date" id="l-date"></p>
+    <p class="l-salut">Dear Helen,</p>
+    <div class="l-body">
+      <p class="rv">Helennnnn....</p>
+      <p class="rv">Happy birthday!!! 🎉 I've been looking at this page for a long time because I didn't know where to start. I'm usually the one with words, and today they all want to come out at the same time 😂 so please forgive me if this one goes everywhere.</p>
+      <p class="rv">Remember when we talked about my friendships and I said they're like the structure of the temple? Outer court, inner court, the Holy Place, and then the very inside, just before the mercy seat. I never told you where you were. You're in the innermost room, Helen. I'm not saying you're holy 😂 I'm saying that's where I keep the people I trust the most. And yes, I know you step out to the inner court sometimes when your head is doing the most, but you always come back when your head settles. The door never closes on you.</p>
+      <p class="rv">You started as someone I had to work with. Just a name on a task, somebody to push fliers with. Look at us now..... You are very very very very important to me. (Don't get used to me saying this, I'm never saying it again 😂)</p>
+      <p class="rv">When you were admitted and I came to check on you, I was scared. Properly scared. I literally ran down praying. All I wanted was to get to you and see that you were okay.</p>
+      <p class="rv">And that is why I was so angry with you. It wasn't pride, and it wasn't me looking for trouble. You weren't taking care of yourself, you weren't keeping me informed, and I kept thinking I could be the last person to know if something went really wrong with you. I was angry because I was afraid, Helen. Anything that touches you touches me. That day I understood it better than I wanted to.</p>
+      <p class="rv">I don't say it enough, I know. Most times I just miss you quietly and act like I'm fine, and I'm not fine. So let me say it properly: <i>I love you so much, Titilayo.</i> I cherish you a lot, more than my jokes let on.</p>
+      <p class="rv">You asked me once what you are to me, and I dodged 🙈 I've been looking for the word. <b>"Friend"</b> is true but it's too small. <b>"Confidant"</b> is true and it's still not everything. My real gee, and more. I don't have the word, so I won't force one. Just know it weighs a lot.</p>
+      <p class="rv">You've rented a one-bedroom flat in my heart, you know. Nobody else is staying there. That space is yours and it is very precious to me. But pay your rent tho 😂</p>
+      <p class="rv">Our bants too, the jokes, you calling me a very rude son, me telling you, you are stubborn, chaiiiii 😂 I won't change any of it. It's what makes this even more interesting. Life with you is never boring, and I mean that as a compliment. Mostly.</p>
+      <p class="rv">You ask if I've eaten. You notice when I'm tired. You hold me up more than you know, Helen. Way more than you know.</p>
+      <p class="rv">I thank God for you. Honestly, He did well.</p>
+      <p class="rv">On your birthday I pray God keeps you whole and strong, and that you never have to lie on a hospital bed again. May your sleep be sweet and your meals come on time. May everything you're praying about align in His time and His way. May you always be as loved and as looked after as you have made me feel.</p>
+      <p class="rv">Happy birthday, my princess 💜 I love you so much.</p>
+    </div>
+    <p class="l-sign">— Hon. Ajibola</p>
+    <span class="l-heart">💜</span>
+  </div>
+</section>
+
+<section class="wishes-section">
+  <h2 class="sec-title">My prayers for you</h2>
+  <div class="wish-grid" id="wishes"></div>
+</section>
+
+<section class="finale">
+  <p class="fin-big">Happy Birthday,<br>Helen.</p>
+  <p class="fin-sub">The door never closes on you</p>
+  <span class="fin-hearts">💜🌸💜</span>
+  <div class="fin-badge">from Ajibola, with all my love</div>
+</section>
+
+<footer class="site-foot"><p>Made with 💜 for Helen · 28 November</p></footer>
+
+<div id="lb" onclick="lbClose()">
+  <span id="lb-x" onclick="lbClose()">×</span>
+  <div id="lb-inner"></div>
+</div>
+
+<script>
+/* ═══ EDIT HERE ═══
+   Photos: photos/photo1.jpeg, photo2.jpeg ... (one per caption below, in order).
+   Video (optional): set video to 'videos/vid1.mp4'. */
+const CFG = {
+  name: 'Helen',
+  full: 'Helen',
+  from: 'Ajibola',
+  date: '28 November',
+  hero: 'WhatsApp Image 2026-11-27 at 4.58.26 PM.jpeg',
+  courtPhoto: 'WhatsApp Image 2026-11-27 at 5.23.25 PM.jpeg',
+  notes: [
+    ['🙏', 'Your faith', 'You carry it quietly and seriously. You check yourself, you talk to God about things, and you don’t pretend to have it all figured out. That honesty is rare.'],
+    ['💡', 'Your mind', 'You think things all the way through and you say exactly what you mean. Talking to you sharpens me.'],
+    ['🍲', 'Your care', 'You ask whether I’ve eaten. You notice when I’m tired. Your care is quiet, and it lands.'],
+    ['🕊️', 'Your prayers', 'You told me the LORD is my strength on a random morning in January, and I still carry it. You pray for me even when I don’t ask.'],
+    ['⏰', 'Your steadiness', 'You keep your word and the time you’ve set. People can lean on you, and I know I do.'],
+    ['😂', 'Your humour', 'You can say the most outrageous thing with a perfectly straight face, and I never see it coming.']
+  ],
+  /* photos live in photos/ ; order = display order */
+  photos: [
+    'WhatsApp Image 2026-11-27 at 4.58.17 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.33 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.17 PM (2).jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.25 PM (1).jpeg',
+    'WhatsApp Image 2026-11-27 at 5.23.12 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.17 PM (1).jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.27 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.16 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.38 PM (1).jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.29 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.37 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 5.23.13 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.34 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.23 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 5.23.12 PM (1).jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.26 PM (1).jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.30 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 5.23.13 PM (1).jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.25 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.35 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.38 PM.jpeg',
+    'WhatsApp Image 2026-11-27 at 4.58.39 PM (1).jpeg'
+  ],
+  captions: [
+    'Hello, Helen ☀️',
+    'Sunlight looks good on you 🌤️',
+    'Mid-walk, still smiling 🌿',
+    'Calm as ever 🍃',
+    'Walking in light ✨',
+    'Glasses and a laugh 😄',
+    'Peace on her face 🕊️',
+    'That smile 😊',
+    'Class day glow 🌸',
+    'Grace in motion 🌿',
+    'Quiet and strong 💜',
+    'Soft and steady 🌸',
+    'Just look at her 😌',
+    'Pink looks good on you 🌸',
+    'Green and glowing 💚',
+    'On the move 🌿',
+    'Quietly radiant ✨',
+    'Showing off 😂',
+    'The look 😌',
+    'Cheerful 🌸',
+    'Peace sign, mischief 😂',
+    'Poised in white ✨'
+  ],
+  kids: [
+    'WhatsApp Image 2026-11-27 at 9.59.44 PM.jpeg',
+    'WhatsApp Image 2026-11-28 at 2.16.47 AM.jpeg',
+    'WhatsApp Image 2026-11-27 at 9.59.45 PM (2).jpeg',
+    'WhatsApp Image 2026-11-27 at 9.59.45 PM (1).jpeg',
+    'WhatsApp Image 2026-11-27 at 9.59.45 PM (3).jpeg',
+    'WhatsApp Image 2026-11-28 at 2.16.47 AM (1).jpeg',
+    'WhatsApp Image 2026-11-27 at 9.59.45 PM.jpeg'
+  ],
+  kidCaptions: [
+    'Where it all began 🍼',
+    'Little Helen 🌱',
+    'Already stubborn, I can tell 😂',
+    'Bow and a look 🎀',
+    'Posing like she owns the place 👑',
+    'Ice cream and royalty 🍦',
+    'Those eyes 🌸'
+  ],
+  wishes: [
+    'May every prayer you have prayed be answered in God’s time 🙏',
+    'Good health and strength that never fails 🕊️',
+    'Grades that match your hard work 📚',
+    'Sleep before 1, and meals on time 😄',
+    'Rest after every busy season 🌿',
+    'Peace that does not depend on circumstances ✨',
+    'Friends who show up the way you show up 🤝',
+    'A heart that stays soft and a mind that stays sharp 💜',
+    'Alignment, in God’s time and God’s way 🌅',
+    'Joy that finds you before you go looking for it 🌸'
+  ]
+};
+
+/* ── BUILD ── */
+document.title = `Happy Birthday, ${CFG.name} 💜`;
+const fill = (sel, v) => document.querySelectorAll(sel).forEach(e => e.textContent = v);
+fill('.nm', CFG.name); fill('.full', CFG.full); fill('.from', CFG.from); fill('#l-date', CFG.date);
+if (CFG.courtPhoto) document.getElementById('court-photo').src = encodeURI('photos/' + CFG.courtPhoto); else document.querySelector('.court-fig').style.display = 'none';
+if (CFG.hero) { const hp = document.getElementById('hero-photo'); hp.src = encodeURI('photos/' + CFG.hero); hp.hidden = false; }
+
+const R = [-2,2.5,-1.5,2.8,-2.5,1.5];
+document.getElementById('notes').innerHTML = CFG.notes.map((n,i) =>
+  `<div class="note-card" style="--r:${R[i%R.length]}deg"><span class="note-emoji">${n[0]}</span><h3 class="note-title">${n[1]}</h3><p class="note-text">${n[2]}</p></div>`).join('');
+
+const PR = [-3,3.5,-1.5,2,-4,2,-2,4,-2.5,3,-3,1.5];
+let k = 0;
+const pol = (it, wide) => `<div class="polaroid${wide?' wide':''}" style="--r:${PR[k++%PR.length]}deg" onclick="lb(this)"><img src="${it.s}" alt="${CFG.name}" loading="lazy"><p class="pol-cap">${it.c}</p></div>`;
+function feed(list) {
+  let i = 0, h = '';
+  while (i < list.length) {
+    h += `<div class="photo-row">${pol(list[i++])}${list[i] ? pol(list[i++]) : ''}</div>`;
+    if (list[i]) h += pol(list[i++], true);
+  }
+  return h;
+}
+const toItems = (files, caps) => files.map((f, i) => ({ c: caps[i] || '', s: encodeURI('photos/' + f) }));
+const items = toItems(CFG.photos, CFG.captions), kidItems = toItems(CFG.kids, CFG.kidCaptions);
+document.getElementById('photos').innerHTML = feed(items);
+document.getElementById('kids').innerHTML = feed(kidItems);
+if (!items.length) document.getElementById('adult-sec').style.display = 'none';
+if (!kidItems.length) document.getElementById('kids-sec').style.display = 'none';
+document.getElementById('wishes').innerHTML = CFG.wishes.map(w => `<span class="wish-pill">${w}</span>`).join('');
+
+/* ── PETALS ── */
+const SYM = ['🕊️','✨','💜','🌿','🌸','🦋','✨'];
+const pc = document.getElementById('petals');
+for (let j = 0; j < 22; j++) {
+  const s = document.createElement('span');
+  s.className = 'petal'; s.textContent = SYM[j % SYM.length];
+  s.style.cssText = `left:${Math.random()*100}vw;font-size:${.7+Math.random()*.9}rem;opacity:${.25+Math.random()*.45};animation-duration:${7+Math.random()*9}s;animation-delay:${-Math.random()*14}s;`;
+  pc.appendChild(s);
+}
+
+/* ── SCROLL REVEAL ── */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  setTimeout(() => e.target.classList.add('visible'), +(e.target.dataset.delay || 0));
+  io.unobserve(e.target);
+}), { threshold:.12, rootMargin:'0px 0px -30px 0px' });
+[['.note-card',90],['.polaroid',55],['.wish-pill',70],['.letter-card, .fin-big, .fin-sub, .fin-badge, .rv',0]].forEach(([sel,d]) =>
+  document.querySelectorAll(sel).forEach((el,j) => { el.dataset.delay = j*d; io.observe(el); }));
+
+/* ── LIGHTBOX ── */
+function lb(card) {
+  const img = card.querySelector('img'), vid = card.querySelector('video'), inner = document.getElementById('lb-inner');
+  inner.innerHTML = '';
+  if (img) inner.appendChild(img.cloneNode());
+  else if (vid) { const c = vid.cloneNode(true); c.controls = true; c.autoplay = true; inner.appendChild(c); }
+  else return;
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function lbClose() {
+  document.getElementById('lb').classList.remove('open');
+  document.getElementById('lb-inner').innerHTML = '';
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lbClose(); });
+</script>
+</body>
+</html>
